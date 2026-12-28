@@ -13,7 +13,7 @@
     "owner": "CarrySheriff",
     "Image": "resources/css/cssimg/nervsite.webp",
     "ingameImage": "resources/css/cssimg/nervsite_ingame.webp",
-    "tags": ["anime", "white", "red", "evangelion"],
+    "tags": ["white", "red", "evangelion"],
     "downloadUrl": "resources/css/nervsite.css",
     "ownerlink": "https://discord.com/users/619377929951903754"
   },
@@ -22,17 +22,26 @@
     "owner": "CarrySheriff",
     "Image": "resources/css/cssimg/nier-automata.webp",
     "ingameImage": "resources/css/cssimg/nier-automata_ingame.webp",
-    "tags": ["anime", "nier", "automata", "dark", "white", "gold"],
+    "tags": ["anime", "nierautomata", "dark"],
     "downloadUrl": "resources/css/nier-automata.css",
     "ownerlink": "https://discord.com/users/619377929951903754"
   },
   {
     "name": "AIM",
     "owner": "CarrySheriff",
-    "Image": "resources/css/cssimg/aim.png",
-    "ingameImage": "resources/css/cssimg/aim_ingame.png",
-    "tags": ["aim", "clan", "black", "white", "red", "dark", "minimal"],
+    "Image": "resources/css/cssimg/aim.webp",
+    "ingameImage": "resources/css/cssimg/aim_ingame.webp",
+    "tags": ["aim","black", "red"],
     "downloadUrl": "resources/css/aim.css",
     "ownerlink": "https://discord.com/users/619377929951903754"
+  },
+  {
+    "name": "win98",
+    "owner": "akuma",
+    "Image": "resources/css/cssimg/win98.webp",
+    "ingameImage": "resources/css/cssimg/win98_ingame.webp",
+    "tags": ["win98", "retro", "pixel"],
+    "downloadUrl": "resources/css/win98.css",
+    "ownerlink": "https://discord.com/users/1169111190824308768"
   }
 ]

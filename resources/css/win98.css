@@ -1,0 +1,1041 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+#guiBase {
+    --w98: #c0c0c0;
+    --w98-light: #ffffff;
+    --w98-mid: #dfdfdf;
+    --w98-shadow: #808080;
+    --w98-dark: #404040;
+    --w98-blue: #000080;
+    --w98-text: #000000;
+}
+#guiBase,
+#guiBase *:not(svg):not(path) {
+    font-family: "Pixelify Sans", Tahoma, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-shadow: none !important;
+}
+
+#guiBase .navigationBar,
+#guiBase .battlepassAdvertisement,
+#guiBase .levelRewardsWidget,
+#guiBase .challengeHolder,
+#guiBase .challenge,
+#guiBase .redirectButton,
+#guiBase .bottomRightHolder,
+#guiBase .regionSelector,
+#guiBase .newsCarouselHolder,
+#guiBase .playlistsButton,
+#guiBase .gameButtons button,
+#guiBase .widgetBtn {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#guiBase .battlepassAdvertisement,
+#guiBase .levelRewardsWidget,
+#guiBase .challengeHolder,
+#guiBase .bottomRightHolder,
+#guiBase .redirectButton,
+#guiBase .regionSelector,
+#guiBase .playlistsButton,
+#guiBase .gameButtons button,
+#guiBase .widgetBtn {
+    border: 2px solid !important;
+    border-color: white #404040 #404040 white !important;
+    outline: none !important;
+}
+
+#guiBase .challenge,
+#guiBase .lrRewardSlot,
+#guiBase .progressBar,
+#guiBase .lrProgressTrack {
+    border: 2px solid !important;
+    border-color: #808080 white white #808080 !important;
+    border-radius: 0 !important;
+}
+
+#guiBase .navigationBar {
+    background: var(--w98) !important;
+    border: 0 !important;
+    border-bottom: 2px solid #404040 !important;
+    box-shadow: inset 0 1px white !important;
+}
+
+#guiBase .navLogo,
+#guiBase .logoName {
+    color: #000 !important;
+}
+
+#guiBase .navItem {
+    background: transparent !important;
+    color: #000 !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#guiBase .navItem:hover {
+    background: #dfdfdf !important;
+    color: #000 !important;
+    border: 1px solid !important;
+    border-color: white #808080 #808080 white !important;
+}
+
+#guiBase .navItem.selectedNavItem {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+    border: 2px solid !important;
+    border-color: #808080 white white #808080 !important;
+}
+
+#guiBase .battlepassAdvertisement {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+}
+
+#guiBase .battlepassAdvertisement h3,
+#guiBase .battlepassAdvertisement h4,
+#guiBase .battlepassAdvertisement span {
+    color: #000 !important;
+    background: transparent !important;
+}
+
+#guiBase .battlepassAdvertisement h3 {
+    color: #000080 !important;
+}
+
+#guiBase .levelRewardsWidget {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+}
+
+#guiBase .lrNextRewardLevel {
+    color: #000080 !important;
+}
+
+#guiBase .lrXpRemaining,
+#guiBase .lrRewardLabel,
+#guiBase .lrRewardType {
+    color: #000 !important;
+    background: transparent !important;
+}
+
+#guiBase .lrRewardSlot {
+    background: #dfdfdf !important;
+}
+
+#guiBase .challengeHolder {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+}
+
+#guiBase .challengeContainerHeader {
+    background: transparent !important;
+    border-bottom: 1px solid #808080 !important;
+}
+
+#guiBase .challengeContainerTitle {
+    color: #000080 !important;
+    background: transparent !important;
+}
+
+#guiBase .challengeContainerTimer {
+    color: #000 !important;
+    background: transparent !important;
+}
+
+#guiBase .challenge {
+    background: #dfdfdf !important;
+    color: #000 !important;
+}
+
+#guiBase .challengeTitle,
+#guiBase .challengeProgressNum {
+    color: #000 !important;
+    background: transparent !important;
+}
+
+#guiBase .challengeReward {
+    color: #000080 !important;
+    background: transparent !important;
+}
+
+#guiBase .redirectButton {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+#guiBase .redirectButtonText,
+#guiBase .redirectButtonSmallText,
+#guiBase .redirectButtonBigText {
+    background: transparent !important;
+    color: #000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#guiBase .redirectButton:hover {
+    background: #dfdfdf !important;
+    color: #000 !important;
+    border-color: white #404040 #404040 white !important;
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+#guiBase .redirectButton:active {
+    border-color: #404040 white white #404040 !important;
+    background: #c0c0c0 !important;
+}
+
+#guiBase .dailyRewardsButton {
+    background: #c0c0c0 !important;
+}
+
+#guiBase .dailyRewardsWidgetInfo,
+#guiBase .dailyRewardsWidgetTitle,
+#guiBase .dailyRewardsWidgetStreak,
+#guiBase .dailyRewardsWidgetStatus {
+    color: #000 !important;
+    background: transparent !important;
+}
+
+#guiBase .dailyRewardsWidgetDay {
+    background: #808080 !important;
+    border-radius: 0 !important;
+}
+
+#guiBase .bottomRightHolder {
+    background: #c0c0c0 !important;
+}
+
+#guiBase #playlistsButton {
+    background: #dfdfdf !important;
+    color: #000 !important;
+}
+
+#guiBase #playlistsInfo {
+    color: #000 !important;
+    background: transparent !important;
+}
+
+#guiBase .playButton {
+    background: #000080 !important;
+    color: #fff !important;
+    border: 2px solid !important;
+    border-color: white #000 #000 white !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: "Pixelify Sans", sans-serif !important;
+}
+
+#guiBase .playButton:hover {
+    background: #000080 !important;
+    color: white !important;
+    filter: none !important;
+    transform: none !important;
+}
+
+#guiBase .gameButtons button {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+}
+
+#guiBase .newsCarouselHolder {
+    border: 2px solid !important;
+    border-color: white #404040 #404040 white !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+}
+
+#guiBase .newsCarouselInfo {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#guiBase .newsCarouselLabel {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: white !important;
+}
+
+#guiBase .newsCarouselTitle {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: white !important;
+}
+
+#guiBase .newsCarouselOverlay {
+    background: linear-gradient(
+        to bottom,
+        transparent 35%,
+        rgba(0, 0, 0, .65) 100%
+    ) !important;
+    border: 0 !important;
+}
+
+#guiBase button {
+    border-radius: 0 !important;
+    transition: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+#guiBase button:hover {
+    filter: none !important;
+    transform: none !important;
+}
+
+#guiBase .progressBar,
+#guiBase .lrProgressTrack {
+    background: white !important;
+    border-radius: 0 !important;
+}
+
+#guiBase .progressBarInner,
+#guiBase .battlepassWidgetProgress,
+#guiBase .lrProgressFill {
+    background: #000080 !important;
+    border-radius: 0 !important;
+}
+
+#guiBase .darkBackgroundStyle,
+#guiBase .lightBackgroundStyle,
+#guiBase .highlightBackgroundStyle {
+    border-radius: 0 !important;
+}
+
+
+#guiBase .darkBackgroundStyle,
+#guiBase .lightBackgroundStyle,
+#guiBase .highlightBackgroundStyle {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+
+#guiBase .battlepassAdvertisement,
+#guiBase .levelRewardsWidget,
+#guiBase .challengeHolder,
+#guiBase .challenge,
+#guiBase .dailyRewardsWidget,
+#guiBase .redirectButton,
+#guiBase .bottomRightHolder,
+#guiBase .newsCarouselHolder,
+#guiBase .regionSelector,
+#guiBase .darkBackgroundStyle,
+#guiBase .lightBackgroundStyle,
+#guiBase .highlightBackgroundStyle,
+#guiBase .widgetBtn {
+    border: 2px solid #000 !important;
+    border-top-color: #fff !important;
+    border-left-color: #fff !important;
+    border-right-color: #404040 !important;
+    border-bottom-color: #404040 !important;
+
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+#guiBase .battlepassAdvertisement::before,
+#guiBase .battlepassAdvertisement::after,
+#guiBase .levelRewardsWidget::before,
+#guiBase .levelRewardsWidget::after,
+#guiBase .challengeHolder::before,
+#guiBase .challengeHolder::after,
+#guiBase .challenge::before,
+#guiBase .challenge::after,
+#guiBase .dailyRewardsWidget::before,
+#guiBase .dailyRewardsWidget::after,
+#guiBase .redirectButton::before,
+#guiBase .redirectButton::after,
+#guiBase .bottomRightHolder::before,
+#guiBase .bottomRightHolder::after,
+#guiBase .newsCarouselHolder::before,
+#guiBase .newsCarouselHolder::after {
+    border-radius: 0 !important;
+}
+#guiBase .challenge,
+#guiBase .lrRewardSlot,
+#guiBase .progressBar,
+#guiBase .lrProgressTrack {
+    border: 2px solid #000 !important;
+    border-top-color: #808080 !important;
+    border-left-color: #808080 !important;
+    border-right-color: #fff !important;
+    border-bottom-color: #fff !important;
+}
+#guiBase .navigationBar {
+    border-top: 2px solid #fff !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 2px solid #404040 !important;
+}
+#guiBase .challenge *,
+#guiBase .redirectButton *,
+#guiBase .battlepassAdvertisement *,
+#guiBase .levelRewardsWidget * {
+    outline: none !important;
+}
+#guiBase .battlepassAdvertisement,
+#guiBase .levelRewardsWidget,
+#guiBase .challengeHolder,
+#guiBase .bottomRightHolder {
+    overflow: visible !important;
+}
+
+#guiBase .battlepassAdvertisement {
+    position: relative !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow:
+        inset 2px 2px 0 #ffffff,
+        inset -2px -2px 0 #404040,
+        inset 3px 3px 0 #dfdfdf,
+        inset -3px -3px 0 #808080 !important;
+}
+#guiBase .battlepassAdvertisement::before,
+#guiBase .battlepassAdvertisement::after {
+    content: none !important;
+    display: none !important;
+}
+#guiBase .battlepassAdvertisement > * {
+    position: relative;
+    z-index: 1;
+}
+#guiBase .battlepassAdvertisement {
+    background-color: #c0c0c0 !important;
+}
+
+.uiBase {
+    font-family: "Pixelify Sans", "MS Sans Serif", Tahoma, sans-serif !important;
+}
+
+.uiBase * {
+    border-radius: 0 !important;
+}
+
+
+.uiBase .darkBackgroundStyle,
+.uiBase .lightBackgroundStyle,
+.uiBase .subtleBackgroundStyle,
+.uiBase .modalWrapper,
+.uiBase .settingsWrapper,
+.uiBase .settingsContainer,
+.uiBase .settingsContent,
+.uiBase .serverBrowserTableWrapper,
+.uiBase .customGameWrapper,
+.uiBase .challengeHolder,
+.uiBase .levelRewardsWidget,
+.uiBase .bottomRightHolder,
+.uiBase .battlepassInfo,
+.uiBase .battlepassProgress,
+.uiBase .cosmeticView,
+.uiBase .spraySelectionDisplay,
+.uiBase .bannerSelectionDisplay,
+.uiBase .titleSelectionDisplay {
+    background-color: #c0c0c0 !important;
+    color: #000 !important;
+    border: 2px solid !important;
+    border-color: #ffffff #404040 #404040 #ffffff !important;
+    box-shadow:
+        inset 1px 1px 0 #dfdfdf,
+        inset -1px -1px 0 #808080 !important;
+}
+
+
+.uiBase .navigationBar {
+    background: #c0c0c0 !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+    box-shadow: inset 1px 1px #dfdfdf !important;
+}
+
+.uiBase .navMenu,
+.uiBase .navItems,
+.uiBase .navCustomization {
+    background: transparent !important;
+}
+
+.uiBase .navItem {
+    color: #000 !important;
+    background: #c0c0c0 !important;
+    border: 2px solid transparent !important;
+    padding: 8px 12px !important;
+    text-shadow: none !important;
+}
+
+.uiBase .navItem:hover {
+    color: #000 !important;
+    background: #d6d6d6 !important;
+    border-color: #fff #404040 #404040 #fff !important;
+}
+
+.uiBase .navItem.selectedNavItem {
+    color: #fff !important;
+    background: #000080 !important;
+    border-color: #000080 !important;
+}
+
+
+.uiBase button,
+.uiBase .basicButton,
+.uiBase .secondaryHighlightButton,
+.uiBase .redirectButton,
+.uiBase .dangerButton,
+.uiBase .playButton,
+.uiBase .tabButton,
+.uiBase .customGameMode,
+.uiBase .battlepassPageNavigationButton,
+.uiBase .settingsCloseButton {
+    color: #000 !important;
+    background: #c0c0c0 !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+    box-shadow:
+        inset 1px 1px 0 #dfdfdf,
+        inset -1px -1px 0 #808080 !important;
+    text-shadow: none !important;
+    transition: none !important;
+}
+
+.uiBase button:hover,
+.uiBase .basicButton:hover,
+.uiBase .secondaryHighlightButton:hover,
+.uiBase .redirectButton:hover,
+.uiBase .tabButton:hover,
+.uiBase .customGameMode:hover {
+    color: #000 !important;
+    background: #dfdfdf !important;
+    filter: none !important;
+}
+
+.uiBase button:active,
+.uiBase .basicButton:active,
+.uiBase .secondaryHighlightButton:active,
+.uiBase .redirectButton:active {
+    border-color: #404040 #fff #fff #404040 !important;
+    box-shadow:
+        inset 1px 1px 0 #808080,
+        inset -1px -1px 0 #dfdfdf !important;
+    transform: translate(1px, 1px) !important;
+}
+
+
+.uiBase .activeTab,
+.uiBase .selected,
+.uiBase .selectedNavItem,
+.uiBase .customGameMode.active {
+    background: #000080 !important;
+    color: #fff !important;
+}
+
+
+.uiBase .playButton {
+    background: #008000 !important;
+    color: #fff !important;
+    border-color: #fff #004000 #004000 #fff !important;
+}
+
+.uiBase .playButton:hover {
+    background: #009900 !important;
+}
+
+
+.uiBase .settingsDisplayHeader,
+.uiBase .customGameHeader,
+.uiBase .serverBrowserTitle,
+.uiBase .spraySelectionHeader,
+.uiBase .bannerSelectionHeader,
+.uiBase .titleSelectionHeader {
+    background: #000080 !important;
+    color: #fff !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+    padding: 8px !important;
+}
+
+.uiBase .settingsDisplayHeader h1,
+.uiBase .customGameTitle,
+.uiBase .serverBrowserTitle h1,
+.uiBase .spraySelectionHeading,
+.uiBase .bannerSelectionHeading,
+.uiBase .titleSelectionHeading {
+    color: #fff !important;
+    text-shadow: none !important;
+}
+
+
+.uiBase .battlepassAdvertisement {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+    box-shadow:
+        inset 1px 1px 0 #dfdfdf,
+        inset -1px -1px 0 #808080 !important;
+}
+
+.uiBase .battlepassAdvertisement h3,
+.uiBase .battlepassAdvertisement h4,
+.uiBase .battlepassAdvertisementTier,
+.uiBase .battlepassAdvertisement span {
+    color: #000 !important;
+}
+
+.uiBase .battlepassStats,
+.uiBase .progressBar,
+.uiBase .lrProgressTrack,
+.uiBase .battlepassTierTrack {
+    background: #808080 !important;
+    border: 1px solid #404040 !important;
+}
+
+.uiBase .progressBarInner,
+.uiBase .battlepassWidgetProgress,
+.uiBase .lrProgressFill {
+    background: #000080 !important;
+}
+
+
+.uiBase .levelRewardsWidget,
+.uiBase .challengeHolder,
+.uiBase .challenge {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+}
+
+.uiBase .challengeContainerHeader {
+    background: #000080 !important;
+    color: #fff !important;
+    padding: 7px !important;
+}
+
+.uiBase .challengeContainerTitle,
+.uiBase .challengeContainerTimer {
+    color: #fff !important;
+}
+
+.uiBase .challengeTitle,
+.uiBase .challengeProgressNum,
+.uiBase .challengeReward,
+.uiBase .lrNextRewardLevel,
+.uiBase .lrXpRemaining,
+.uiBase .lrRewardLabel,
+.uiBase .lrRewardType {
+    color: #000 !important;
+}
+
+
+.uiBase .profileCard,
+.uiBase .navProfileCard,
+.uiBase .profileStats,
+.uiBase .profileStat,
+.uiBase .profileStatHeader,
+.uiBase .profileStatValue {
+    color: #000 !important;
+}
+
+.uiBase .profileCard {
+    background-color: #c0c0c0 !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+    box-shadow: inset 1px 1px #dfdfdf !important;
+}
+
+.uiBase .profileStat {
+    background: #c0c0c0 !important;
+    border: 1px solid #808080 !important;
+    padding: 8px !important;
+}
+
+.uiBase .profileStatHeader {
+    color: #000080 !important;
+}
+
+
+.uiBase .tabs {
+    background: #c0c0c0 !important;
+    border-bottom: 2px solid #808080 !important;
+}
+
+.uiBase .tabButton {
+    padding: 8px 12px !important;
+}
+
+.uiBase .subcategory {
+    background: #c0c0c0 !important;
+    border: 1px solid #808080 !important;
+    margin-bottom: 5px !important;
+}
+
+.uiBase .subcategoryHeader {
+    background: #000080 !important;
+    color: #fff !important;
+    padding: 8px !important;
+}
+
+.uiBase .subcategoryName {
+    color: #fff !important;
+}
+
+.uiBase .subcategoryContent {
+    background: #c0c0c0 !important;
+    padding: 8px !important;
+}
+
+.uiBase .setting {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+    border-bottom: 1px solid #808080 !important;
+    padding: 8px !important;
+}
+
+.uiBase .settingLabel {
+    color: #000 !important;
+}
+
+
+.uiBase .serverBrowserTableHeader,
+.uiBase .serverBrowserRow,
+.uiBase .serverBrowserTable {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+}
+
+.uiBase .serverBrowserTableHeader {
+    background: #000080 !important;
+    color: #fff !important;
+    border: 1px solid #404040 !important;
+}
+
+.uiBase .serverBrowserTableHeader div {
+    color: #fff !important;
+}
+
+.uiBase .serverBrowserRowHolder {
+    background: #fff !important;
+}
+
+.uiBase .serverBrowserRowHolder > * {
+    color: #000 !important;
+    border-bottom: 1px solid #808080 !important;
+}
+
+
+.uiBase .modal {
+    color: #000 !important;
+}
+
+.uiBase .modalWrapper,
+.uiBase .confirmModalWrapper,
+.uiBase .customGameWrapper,
+.uiBase .serverBrowserTableWrapper {
+    background: #c0c0c0 !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+    box-shadow:
+        inset 1px 1px #dfdfdf,
+        inset -1px -1px #808080 !important;
+}
+
+.uiBase .modalHeader,
+.uiBase .confirmModalHeader {
+    color: #000080 !important;
+}
+
+.uiBase .modalDescription,
+.uiBase .confirmModalDescription {
+    color: #000 !important;
+}
+
+
+.uiBase .classCard {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+}
+
+.uiBase .classCard:hover {
+    background: #dfdfdf !important;
+}
+
+.uiBase .className,
+.uiBase .classLevel,
+.uiBase .loadoutClassName,
+.uiBase .profileStatValue {
+    color: #000 !important;
+}
+
+.uiBase .darkBackgroundStyle,
+.uiBase .lightBackgroundStyle,
+.uiBase .subtleBackgroundStyle,
+.uiBase button,
+.uiBase a {
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+.uiBase .highlightBackgroundStyle,
+.uiBase .secondaryHighlightButton {
+    background-image: none !important;
+}
+
+
+.uiBase ::-webkit-scrollbar {
+    width: 16px !important;
+    height: 16px !important;
+}
+.settingsContainer {
+    width: 60%
+}
+
+.uiBase ::-webkit-scrollbar-track {
+    background: #c0c0c0 !important;
+    border: 1px solid #808080 !important;
+}
+
+.uiBase ::-webkit-scrollbar-thumb {
+    background: #c0c0c0 !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+}
+
+.uiBase ::-webkit-scrollbar-button {
+    background: #c0c0c0 !important;
+    border: 2px solid !important;
+    border-color: #fff #404040 #404040 #fff !important;
+}
+
+.topRightHolder,
+.topRightHolder * {
+    font-family: "MS Sans Serif", Tahoma, Arial, sans-serif !important;
+    border-radius: 0 !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.topRightHolder {
+    background: transparent !important;
+}
+
+/* Daily rewards + external button rows */
+.topRightHolder .redirectButtons,
+.topRightHolder .externalRedirectButtons {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.topRightHolder button.redirectButton {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    background: #c0c0c0 !important;
+    color: #000 !important;
+
+    border: 2px solid !important;
+    border-color: #ffffff #404040 #404040 #ffffff !important;
+
+    border-radius: 0 !important;
+    box-shadow: inset 1px 1px #dfdfdf !important;
+
+    padding: 8px !important;
+    outline: none !important;
+}
+.topRightHolder button.redirectButton:hover {
+    background: #d4d0c8 !important;
+    color: #000 !important;
+    border-color: #ffffff #404040 #404040 #ffffff !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+.topRightHolder button.redirectButton:active {
+    border-color: #404040 #ffffff #ffffff #404040 !important;
+    box-shadow: inset 1px 1px #808080 !important;
+    transform: translate(1px, 1px) !important;
+}
+
+.topRightHolder .dailyRewardsButton {
+    background: #c0c0c0 !important;
+    color: #000 !important;
+    border: 2px solid !important;
+    border-color: #ffffff #404040 #404040 #ffffff !important;
+}
+
+.topRightHolder .dailyRewardsWidgetTitle,
+.topRightHolder .dailyRewardsWidgetStreak,
+.topRightHolder .dailyRewardsWidgetStatus,
+.topRightHolder .dailyRewardsWidgetInfo {
+    color: #000 !important;
+    background: transparent !important;
+}
+
+
+.topRightHolder .dailyRewardsShine {
+    display: none !important;
+}
+
+.topRightHolder .redirectButtonText,
+.topRightHolder .redirectButtonSmallText,
+.topRightHolder .redirectButtonBigText {
+    color: #000 !important;
+    background: transparent !important;
+    text-shadow: none !important;
+}
+
+
+.topRightHolder .redirectButton img {
+    filter: none !important;
+}
+
+.topRightHolder .dailyRewardsWidgetDay {
+    border: 1px solid #808080 !important;
+    border-radius: 0 !important;
+    background: #c0c0c0 !important;
+}
+
+.topRightHolder .dailyRewardsWidgetDay.current {
+    background: #000080 !important;
+    border-color: #000080 !important;
+}
+
+.topRightHolder .redirectButton,
+.topRightHolder .dailyRewardsButton {
+    background-image: none !important;
+}
+
+
+.topRightHolder .redirectButton,
+.topRightHolder .dailyRewardsButton,
+#leftHolder .battlepassAdvertisement,
+#leftHolder .levelRewardsWidget,
+#leftHolder .challengeHolder {
+    border: 2px solid #808080 !important;
+    border-top-color: #ffffff !important;
+    border-left-color: #ffffff !important;
+    border-right-color: #404040 !important;
+    border-bottom-color: #404040 !important;
+
+    box-shadow:
+        inset 1px 1px #dfdfdf,
+        inset -1px -1px #808080 !important;
+
+    outline: none !important;
+    border-radius: 0 !important;
+}
+
+.topRightHolder .redirectButton::before,
+.topRightHolder .redirectButton::after,
+.topRightHolder .dailyRewardsButton::before,
+.topRightHolder .dailyRewardsButton::after,
+#leftHolder .battlepassAdvertisement::before,
+#leftHolder .battlepassAdvertisement::after,
+#leftHolder .levelRewardsWidget::before,
+#leftHolder .levelRewardsWidget::after,
+#leftHolder .challengeHolder::before,
+#leftHolder .challengeHolder::after {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+
+.menuCanvasHolder canvas {
+    display: none !important;
+}
+
+html,
+body {
+    background: #1f5bd6 !important;
+    background-image: none !important;
+    background-color: #1f5bd6 !important;
+}
+
+body {
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 0 0 2px rgba(0, 0, 0, 0.08) !important;
+}
+.navLogo .logoName {
+    font-size: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.navLogo .logoName::before {
+    content: "Win" !important;
+    color: #f5c928 !important;
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    letter-spacing: -3px !important;
+}
+
+.navLogo .logoName::after {
+    content: "98" !important;
+    color: #080a0e !important;
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    font-style: italic !important;
+    letter-spacing: -2px !important;
+}
+.navProfileName {
+    color: #ffffff !important;
+}
+
+#customGameMapGrid .customGameMap {
+    display: block !important;
+    position: relative !important;
+
+    min-height: 150px !important;
+
+    background-color: #333 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important;
+
+    overflow: hidden !important;
+}
+
+#customGameMapGrid .customGameMap[data-map="Forsaken"] {
+    background-image: url("/images/loading/forsaken_preview.webp") !important;
+}
+
+#customGameMapGrid .customGameMap[data-map="Sanctum"] {
+    background-image: url("/images/loading/sanctum_preview.webp") !important;
+}
+
+#customGameMapGrid .customGameMap[data-map="Kharif"] {
+    background-image: url("/images/loading/kharif_preview.webp") !important;
+}
+
+#customGameMapGrid .customGameMap[data-map="Delusion"] {
+    background-image: url("/images/loading/delusion_preview.webp") !important;
+}
+
+#customGameMapGrid .customGameMap[data-map="Gulch"] {
+    background-image: url("/images/loading/gulch_preview.webp") !important;
+}
+
+#customGameMapGrid .customGameMap[data-map="Artifact"] {
+    background-image: url("/images/loading/artifact_preview.webp") !important;
+}
+
+#customGameMapGrid .customGameMap[data-map="Aftermath"] {
+    background-image: url("/images/loading/aftermath_preview.webp") !important;
+}
