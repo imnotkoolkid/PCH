@@ -1,5 +1,37 @@
 const repository = "https://raw.githubusercontent.com/imnotkoolkid/PCH/refs/heads/main/";
 
+const tabMeta = {
+  glbs: {
+    title: "Protox Community Hub",
+    description: "Discover and Download community mods for Protox.io. Such as 3D models, CSS themes, crosshairs, scopes, sounds and more"
+  },
+  css: {
+    title: "CSS Themes - Protox Community Hub",
+    description: "Preview and download community CSS themes for Protox.io."
+  },
+  crosshairs: {
+    title: "Crosshairs & Scopes - Protox Community Hub",
+    description: "Community crosshairs and scopes for Protox.io."
+  },
+  sounds: {
+    title: "Sounds - Protox Community Hub",
+    description: "Community sound packs for Protox.io."
+  }
+};
+
+function rewriteMeta(response, tags, title, canonical) {
+  const html = new HTMLRewriter()
+    .on("title", { element(el) { el.setInnerContent(title); } })
+    .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", canonical); } })
+    .on("meta", {
+      element(el) {
+        const key = el.getAttribute("property") || el.getAttribute("name");
+        if (Object.hasOwn(tags, key)) el.setAttribute("content", tags[key]);
+      }
+    });
+  return html.transform(response);
+}
+
 async function findResource(type, slug) {
   const response = await fetch(repository + "data/" + type + ".json", {
     cf: { cacheEverything: true, cacheTtl: 300 }
@@ -14,8 +46,28 @@ async function findResource(type, slug) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method !== "GET") return env.ASSETS.fetch(request);
+
+    if (/^\/(?:index\.html|glb\/?)?$/.test(url.pathname)) {
+      return Response.redirect(new URL("/glbs" + url.search, url), 302);
+    }
+
+    const tabMatch = url.pathname.match(/^\/(glbs|css|crosshairs|sounds)\/?$/);
+    if (tabMatch) {
+      const tab = tabMatch[1];
+      const meta = tabMeta[tab];
+      const canonical = url.origin + "/" + tab;
+      const page = await env.ASSETS.fetch(new URL("/", url));
+      return rewriteMeta(page, {
+        description: meta.description,
+        "og:title": meta.title,
+        "og:description": meta.description,
+        "og:url": canonical
+      }, meta.title, canonical);
+    }
+
     const match = url.pathname.match(/^\/(glb|css)\/([a-z0-9-]+)\/?$/);
-    if (!match || request.method !== "GET") return env.ASSETS.fetch(request);
+    if (!match) return env.ASSETS.fetch(request);
 
     const page = env.ASSETS.fetch(new URL("/", url));
     try {
@@ -39,16 +91,7 @@ export default {
         "og:image:alt": model.name,
         "twitter:card": "summary_large_image"
       };
-      const html = new HTMLRewriter()
-        .on("title", { element(el) { el.setInnerContent(title); } })
-        .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", canonical); } })
-        .on("meta", {
-          element(el) {
-            const key = el.getAttribute("property") || el.getAttribute("name");
-            if (Object.hasOwn(tags, key)) el.setAttribute("content", tags[key]);
-          }
-        });
-      return html.transform(await page);
+      return rewriteMeta(await page, tags, title, canonical);
     } catch (error) {
       console.error("Resource preview unavailable", error);
       return page;

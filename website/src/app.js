@@ -1,12 +1,29 @@
-import { metadata, modelPath } from "./metadata.mjs?v=5";
+import { metadata, modelPath } from "./metadata.mjs?v=6";
 import { forSlot, slots } from "./glb.mjs";
 
 const base = document.querySelector("base");
 base.href = document.baseURI;
 const siteRoot = new URL(base.href);
 const contentRoot = new URL("https://raw.githubusercontent.com/imnotkoolkid/PCH/refs/heads/main/");
-const catalogPath = /\/(glb|css)\//.test(location.pathname) ? siteRoot.pathname : location.pathname;
-const isThemePage = () => location.pathname.startsWith(siteRoot.pathname + "css/");
+const tabRoutes = {
+  glbs: "glbs",
+  css: "css",
+  crosshairs: "crosshairs",
+  sounds: "sounds"
+};
+const relativePath = () => location.pathname.startsWith(siteRoot.pathname)
+  ? location.pathname.slice(siteRoot.pathname.length)
+  : "";
+const isDetailPath = type => new RegExp("^" + type + "/[a-z0-9-]+/?$").test(relativePath());
+const isThemePage = () => isDetailPath("css");
+const isModelPage = () => isDetailPath("glb");
+const tabUrl = tabId => new URL(tabRoutes[tabId], siteRoot);
+function tabFromPath() {
+  const first = relativePath().split("/")[0];
+  if (first === "glb" || first === "glbs") return "glbs";
+  if (first === "css" || first === "crosshairs" || first === "sounds") return first;
+  return null;
+}
 const byId = id => document.getElementById(id);
 const search = byId("search");
 const sort = byId("sort");
@@ -480,8 +497,8 @@ async function openPreview(model) {
   }
 }
 
-function updateMetadata(model) {
-  const { title, url, ...tags } = metadata(model);
+function updateMetadata(model, tab = tabFromPath() || "glbs") {
+  const { title, url, ...tags } = metadata(model, tab);
   document.title = title;
   document.querySelector('link[rel="canonical"]').href = url;
   for (const [key, value] of Object.entries(tags)) {
@@ -510,11 +527,12 @@ dialog.onclose = () => {
   clearTimeout(installToastTimer);
   installToast.hidden = true;
   viewer.replaceChildren();
-  if (isThemePage() || location.pathname.startsWith(siteRoot.pathname + "glb/")) {
+  if (isThemePage() || isModelPage()) {
+    const tab = isThemePage() ? "css" : "glbs";
     if (history.state?.fromCatalog) history.back();
     else {
-      history.replaceState(null, "", catalogPath);
-      updateMetadata();
+      history.replaceState(null, "", tabUrl(tab));
+      updateMetadata(undefined, tab);
     }
   }
 };
@@ -597,7 +615,10 @@ async function fetchCatalog(type) {
 
 async function load(type) {
   const panel = byId(type + "Panel");
-  if (activeType === type && catalogs.has(type)) return;
+  if (activeType === type && catalogs.has(type)) {
+    syncPreview();
+    return;
+  }
   activeType = type;
   const themes = type === "css";
   const label = themes ? "themes" : "models";
@@ -630,12 +651,22 @@ async function load(type) {
   }
 }
 
-function setupCatalog() {
+function setupCatalog(selectTab) {
   window.addEventListener("popstate", () => {
-    const tab = isThemePage() ? "css" : "glbs";
-    if ((isThemePage() || location.pathname.startsWith(siteRoot.pathname + "glb/")) &&
-        byId(tab).getAttribute("aria-selected") !== "true") byId(tab).click();
-    else syncPreview();
+    const tabId = tabFromPath() || "glbs";
+    if (!isThemePage() && !isModelPage()) {
+      const target = tabUrl(tabId);
+      if (location.pathname !== target.pathname) {
+        history.replaceState(history.state, "", target.pathname + location.search + location.hash);
+      }
+    }
+    if (byId(tabId).getAttribute("aria-selected") !== "true") selectTab(tabId, false);
+    else if (tabId === "glbs" || tabId === "css") syncPreview();
+    else {
+      picker.close();
+      dialog.close();
+      updateMetadata(undefined, tabId);
+    }
   });
   search.oninput = sort.onchange = render;
   byId("reset").onclick = reset;
@@ -667,7 +698,7 @@ function setupResourceTabs() {
     tablist.style.setProperty("--tab-width", active.offsetWidth + "px");
   }
 
-  function select(tab) {
+  function select(tab, updateUrl = true) {
     active = tab;
     for (const item of tabs) {
       const selected = item === tab;
@@ -675,7 +706,16 @@ function setupResourceTabs() {
       item.tabIndex = selected ? 0 : -1;
       byId(item.getAttribute("aria-controls")).hidden = !selected;
     }
+    if (updateUrl) {
+      const target = tabUrl(tab.id);
+      if (location.pathname !== target.pathname) history.pushState(null, "", target);
+    }
     if (tab.id === "css" || tab.id === "glbs") load(tab.id === "css" ? "css" : "glb");
+    else {
+      picker.close();
+      dialog.close();
+      updateMetadata(undefined, tab.id);
+    }
     positionIndicator();
   }
 
@@ -688,9 +728,18 @@ function setupResourceTabs() {
   positionIndicator();
   const resize = new ResizeObserver(positionIndicator);
   for (const tab of tabs) resize.observe(tab);
+  return (tabId, updateUrl = true) => select(byId(tabId), updateUrl);
 }
 
 lucide.createIcons({ inTemplates: true });
-setupCatalog();
-setupResourceTabs();
-byId(isThemePage() ? "css" : "glbs").click();
+const selectTab = setupResourceTabs();
+setupCatalog(selectTab);
+const initialTab = tabFromPath() || "glbs";
+if (!isThemePage() && !isModelPage()) {
+  const target = tabUrl(initialTab);
+  if (location.pathname !== target.pathname) {
+    history.replaceState(history.state, "", target.pathname + location.search + location.hash);
+  }
+}
+selectTab(initialTab, false);
+delete document.documentElement.dataset.initialTab;

@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="./">
   <script>
-    const previewStart = location.pathname.search(/\/(?:glb|css)\//);
-    if (previewStart >= 0) {
-      document.querySelector("base").href = location.pathname.slice(0, previewStart + 1);
+    const routeMatch = location.pathname.match(/\/(glbs|glb|css|crosshairs|sounds)(?:\/|$)/);
+    if (routeMatch) {
+      document.querySelector("base").href = location.pathname.slice(0, routeMatch.index + 1);
+      if (routeMatch[1] !== "glbs" && routeMatch[1] !== "glb") {
+        document.documentElement.dataset.initialTab = routeMatch[1];
+      }
     }
   </script>
+  <style>html[data-initial-tab] #glbPanel { display: none; }</style>
   <title>Protox Community Hub</title>
   <meta name="description" content="Discover and Download community mods for Protox.io. Such as 3D models, CSS themes, crosshairs, scopes, sounds and more">
   <meta name="theme-color" content="#1bd96a">
@@ -25,12 +29,12 @@
   <link rel="icon" href="src/assets/icon.png">
   <link rel="stylesheet" href="src/style.css?v=7">
   <script defer src="src/assets/lucide.min.js"></script>
-  <script type="module" src="src/app.js?v=7"></script>
+  <script type="module" src="src/app.js?v=8"></script>
 </head>
 <body>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="./" aria-label="Protox Community Hub" title="Protox Community Hub">
+      <a class="brand" href="glbs" aria-label="Protox Community Hub" title="Protox Community Hub">
         <img src="src/assets/icon.png" alt="">PCH
       </a>
       <nav aria-label="Resources" role="tablist">
@@ -104,7 +108,7 @@
   <footer>
     <div class="wrap footerContent">
       <div class="footerAbout">
-        <a href="./"><img src="src/assets/icon.png" alt="" width="34" height="34">Protox Community Hub</a>
+        <a href="glbs"><img src="src/assets/icon.png" alt="" width="34" height="34">Protox Community Hub</a>
         <p>Built by the Protox.io community.<br>NOT affiliated with Protox.io</p>
       </div>
       <div class="footerLinks">

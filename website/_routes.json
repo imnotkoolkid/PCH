@@ -1,5 +1,20 @@
 {
   "version": 1,
-  "include": ["/glb/*", "/css/*"],
+  "include": [
+    "/",
+    "/index.html",
+    "/glbs",
+    "/glbs/",
+    "/glb",
+    "/glb/",
+    "/glb/*",
+    "/css",
+    "/css/",
+    "/css/*",
+    "/crosshairs",
+    "/crosshairs/",
+    "/sounds",
+    "/sounds/"
+  ],
   "exclude": []
 }
