@@ -43,5 +43,14 @@
     "tags": ["win98", "retro", "pixel"],
     "downloadUrl": "resources/css/win98.css",
     "ownerlink": "https://discord.com/users/1169111190824308768"
+  },
+  {
+    "name": "Liquid Glass",
+    "owner": "Peakio",
+    "Image": "resources/css/cssimg/liquid_glass.webp",
+    "ingameImage": "resources/css/cssimg/liquid_glass_ingame.webp",
+    "tags": ["glass", "blue", "purple"],
+    "downloadUrl": "resources/css/liquid_glass.css",
+    "ownerlink": "https://discord.com/users/1170541604382191617"
   }
 ]
